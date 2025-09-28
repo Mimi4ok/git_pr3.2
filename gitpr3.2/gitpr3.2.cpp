@@ -7,26 +7,33 @@ using namespace std;
 
 int main() {
     double x, a, b, c;
-    cout << "¬вед≥ть x, a, b, c: ";
+    cout << "send x, a, b, c: ";
     cin >> x >> a >> b >> c;
+    //спос≥б 1
+    double F;
+    
+    if (x < 0 && b != 0)
+        F = a * pow(x, 2) + b;
+    if (x > 0 && b == 0)
+        F = (x - a) / (x - c);
+    if (!(x < 0 && b != 0) && !(x > 0 && b == 0))
+        F = x / c;
 
-    double F1 = (x < 0 && b != 0) ? (a * pow(x, 2) + b) :
-        (x > 0 && b == 0) ? ((x - a) / (x - c)) :
-        (x / c);
+    cout << endl;
+    cout << "F_1 = " << F << endl;
 
-    double F2;
+    //спос≥б 2
     if (x < 0 && b != 0) {
-        F2 = a * pow(x, 2) + b;
+        F = a * pow(x, 2) + b;
     }
     else if (x > 0 && b == 0) {
-        F2 = (x - a) / (x - c);
+        F = (x - a) / (x - c);
     }
     else {
-        F2 = x / c;
+        F = x / c;
     }
 
-    cout << "scorochena forma: F = " << F1 << endl;
-    cout << "full form:        F = " << F2 << endl;
+    cout << "F_2 = " << F << endl;
 
     return 0;
 }
